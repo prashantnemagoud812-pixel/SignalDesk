@@ -1,89 +1,213 @@
-# SignalDesk
+<p align="center"><img src="docs/assets/signaldesk-banner.svg" alt="SignalDesk — Find the signal. Build the next move." width="100%" /></p>
 
-An evidence-first discovery workspace for finding opportunities, reviewing sources and turning research into action.
+<h1 align="center">SignalDesk</h1>
+<p align="center"><strong>Turn a research question into a shortlist you can act on.</strong></p>
 
-## What is included
+**[Open SignalDesk ↗](https://signaldesk-brown-one.vercel.app)** · [User guide](docs/USER_GUIDE.md) · [How it works](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 
-- Five discovery engines: business leads, startup opportunities, internships, scientific research and competitor intelligence.
-- Searchable opportunity feed with list/card views, filters, priority scores and evidence details.
-- Pipeline stages, saved opportunities, persistent notes and reusable research briefs.
-- Editable, template-based outreach drafts, CSV exports and JSON workspace backup/restore.
-- Live scholarly metadata search through Crossref (no API key required).
-- Server-side OpenAI web research with validated structured results and source URL filtering, enabled when an API key is configured.
-- Responsive interface, dark appearance and Ctrl/Cmd+K workspace search.
+SignalDesk is a research workspace for people who need to decide which opportunities to pursue. Each finding has a place for the evidence, your notes and the next action. You can return to the same record as you move from a broad search to a shortlist, a proposal or a reading list.
 
-## Run locally
+**The public version runs in your browser without a login.** Try live paper search with Crossref, or explore the five discovery engines using fictional examples. The optional OpenAI provider needs an authenticated private deployment and a server key. The public app keeps paid AI calls disabled.
 
-Requirements: Node.js 22.13 or newer and npm.
+## Try a live search in two minutes
 
-```sh
+1. [Open the workspace](https://signaldesk-brown-one.vercel.app) and go to **Discover → Research**.
+2. Under the brief, change **Sample discovery** to **Live papers · Crossref**.
+3. Enter `battery recycling hydrometallurgy` and choose **Run discovery**.
+4. Choose **Newest first** to bring the latest additions to the top. Open a result marked **Live source**, then choose **Evidence → Open source** to follow its DOI.
+5. Use the bookmark icon to save the paper. Under **Notes**, write one question you want to answer after reading it. You can find the paper again under **Saved**.
+
+The feed keeps records from previous runs alongside the samples. You can check the count for an individual search under **Research runs**. Your work stays in this browser. Use **Settings → Export backup** to take it with you.
+
+## A worked example for a freelancer
+
+Imagine you build websites for independent cafés in Bengaluru. In **Business leads**, open the sample record for **Terra & Thyme**. The suggested opportunity is an easier way for customers to book a table.
+
+| Step | What to do in SignalDesk | What changes your decision |
+| --- | --- | --- |
+| Check the signal | Open **Evidence** and read what the record is based on. | A missing booking button alone tells you little about whether the café wants a new site. |
+| Qualify the lead | In **Notes**, write down what to verify on the café's website and social profiles. | If there is already a working booking service, check how easily customers can find it. |
+| Choose a next step | The sample begins in **Qualified**. Change **Pipeline stage** to **In progress** when you start investigating. | A record with a concrete question is easier to revisit than an unexplained bookmark. |
+| Prepare outreach | Choose **Draft next move**, pick **Consultative** and edit the draft. | Ask about the café's actual process before proposing a solution. |
+
+A first message might read, “How do you prefer guests to reserve a table today? If your team handles most bookings by phone, would a quick sketch of a mobile reservations page be useful?”
+
+Terra & Thyme is fictional. The example shows how to practise the workflow. The draft tool uses templates and leaves sending to you.
+
+## Who it is for
+
+| Audience | How SignalDesk helps |
+| --- | --- |
+| Freelancers and agencies | Organise prospect research, review potential needs and prepare outreach drafts. |
+| Founders and builders | Collect opportunity hypotheses, compare signals and track ideas worth investigating. |
+| Students and early-career applicants | Explore internship discovery workflows and organise opportunities. |
+| Researchers and curious readers | Search live scholarly metadata, follow DOI links and save notes alongside findings. |
+| Small business and product teams | Structure competitor research and keep useful evidence in one place. |
+
+## Five discovery engines
+
+| Engine | Intended question | What a record helps you evaluate |
+| --- | --- | --- |
+| **Business leads** | Which businesses might benefit from my service? | Potential needs, context, supporting sources and an outreach angle. |
+| **Startup opportunities** | Which problems are worth exploring? | Problem statements, market signals and reasons to investigate further. |
+| **Internships** | Which opportunities fit my interests? | Roles, organisations, location and relevant context. |
+| **Scientific research** | Which papers relate to this topic? | Titles, authors, publication metadata and DOI links. |
+| **Competitor intelligence** | What should I investigate about a competitor? | Findings, evidence and possible implications for a business. |
+
+All five have sample records. Live Crossref discovery serves scientific research. Optional AI web research supports the broader engines in a private authenticated environment.
+
+## Working with your results
+
+| Tool | What you can do |
+| --- | --- |
+| Discover | Switch between list and card views. Filter by location or search by name, category and signal. Sort by priority, name or date added. |
+| Opportunity brief | Read the suggested next step, inspect the score, open original sources and add notes. Export one brief as JSON. |
+| Pipeline | Move a record through Inbox, Qualified, In progress, Won and Archived using the stage selector. |
+| Saved | Keep a shortlist across engines without changing pipeline stages. |
+| Research runs and Watchlist | Reopen previous questions or save a brief for a manual refresh. |
+| Draft next move | Choose a consultative, warm or direct template. Edit, copy or download the draft. |
+| Export and backup | Export a filtered CSV for a spreadsheet or save the whole workspace as JSON. |
+| Settings and shortcuts | Rename the workspace, switch to dark mode or press **Ctrl/Cmd+K** to find an opportunity or page. |
+
+## How discovery works
+
+~~~mermaid
+flowchart LR
+    A[Choose engine and write a brief] --> B{Select source}
+    B --> C[Sample records]
+    B --> D[Live Crossref metadata]
+    B --> E[Optional private AI web research]
+    C --> F[Review findings and source links]
+    D --> F
+    E --> F
+    F --> G[Save, annotate and prioritise]
+    G --> H[Move through pipeline]
+    H --> I[Draft outreach or export work]
+~~~
+
+### Three sources, clearly separated
+
+| Source | Access | Behaviour |
+| --- | --- | --- |
+| **Sample discovery** | Public without a key | Loads curated fictional examples for the selected engine. It does not run a live search for the words in your brief. |
+| **Live papers · Crossref** | Public without a key | Queries scholarly metadata and returns up to 12 records with usable titles and DOI links. |
+| **AI web research** | Authenticated private deployment and server-side API key | Requests up to eight structured findings with web search, validates their shape and filters source URLs against the provider's returned sources. |
+
+Crossref provides publication details. Follow the DOI to evaluate the full paper and check its publication status. For AI results, the link filter checks that the research provider returned each URL. You still need to confirm that the source supports the claim.
+
+### Understanding the priority score
+
+SignalDesk combines three numbers to decide what appears first under **Highest score**.
+
+~~~text
+priority = round(0.55 × fit + 0.25 × timing + 0.20 × evidence coverage)
+evidence coverage = min(source count × 25, 100)
+~~~
+
+For example, a record with **90** fit, **80** timing and **two sources** scores **80** after rounding. A fourth source could bring it to **90**, which would put it above the **High potential** threshold of 85.
+
+For live papers, fit reflects the position Crossref returned and timing is based on publication year. Papers generally have a single DOI source. The score favours recent papers higher in the results, so a landmark older paper may rank lower. Check the source itself when judging credibility or relevance.
+
+## Run on your computer
+
+Use Node.js **22.13 or newer** and npm. The deployed version uses Node 22.
+
+~~~sh
+git clone https://github.com/prashantnemagoud812-pixel/SignalDesk.git
+cd SignalDesk
 npm ci
+npm run dev:vercel
+~~~
+
+Open [localhost:3000](http://localhost:3000) and leave the terminal running. This starts the public demo with sample discovery and live paper search.
+
+On Windows PowerShell, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
+
+You can also build and serve the production version locally.
+
+~~~sh
+npm run build:vercel
+npm run start:vercel
+~~~
+
+If the browser says “refused to connect,” check that the server is still running and use the address printed by the terminal. The `127.0.0.1:5173` address belongs to the alternative local runtime below. The [hosted site](https://signaldesk-brown-one.vercel.app) works even when your computer is off.
+
+### Original Sites / Cloudflare runtime
+
+For development with the original Sites runtime, start Vinext on the loopback address.
+
+~~~sh
 npm run dev -- --host 127.0.0.1 --port 5173
-```
+~~~
 
-On Windows PowerShell, use `npm.cmd` if script execution policy prevents `npm` from running.
+For that local runtime only, open `http://127.0.0.1:5173/signin-with-chatgpt?return_to=/` once. The loopback sign-in simulates a development user for local testing only. The hosted Sites runtime uses trusted platform identity.
 
-Open **http://127.0.0.1:5173/signin-with-chatgpt?return_to=/** once to activate the development sign-in, then use **http://127.0.0.1:5173/**. The local sign-in is a loopback-only development simulation; it is not a real account login.
+See [deployment and runtime details](docs/ARCHITECTURE.md) before choosing a production authentication setup.
 
-Keep the terminal open while using the app. Press Ctrl+C to stop it.
+## Deploy to Vercel
 
-### Optional AI web research
+The repository includes `vercel.json` with the required Next.js build configuration.
 
-Copy `.env.example` to `.dev.vars` and set these server-side values:
+| Setting | Value |
+| --- | --- |
+| Framework | Next.js |
+| Root directory | Repository root |
+| Node.js | 22.x |
+| Install command | `npm ci` |
+| Build command | `npm run build:vercel` |
+| Output directory | `.next` |
 
-```dotenv
-OPENAI_API_KEY=your_key_here
-OPENAI_MODEL=gpt-6.2-astra
-```
+The initial Vercel release was uploaded directly using the Vercel plugin. GitHub holds the source, but automatic deployment on Git pushes is **not connected** for this release. To enable it, connect the GitHub account in Vercel and link this repository in the project's Git settings.
 
-Restart the development server. AI web research becomes available in the discovery source selector. Provider usage is billed to the configured API project. Never commit real API keys or put them in browser code. Live Crossref research and sample exploration work without a key.
+The public demo needs no environment secrets. The server blocks paid research on Vercel even if a key is present. See the [runtime policy](docs/ARCHITECTURE.md#research-api) before adapting the private integration.
+
+## Optional private AI research
+
+The server integration is implemented in `lib/research.ts`. For the original authenticated private runtime, copy `.env.example` to `.dev.vars`, set `OPENAI_API_KEY` and choose an `OPENAI_MODEL` available to your API project. Restart the local runtime after changing configuration.
+
+Keep real keys server-side and out of Git. Provider requests can incur charges. The paid provider path has automated mocked coverage, but has not been verified with a real paid API key in this release.
+
+A commercial Vercel version needs real authentication, durable user quotas and storage before enabling the paid endpoint. Do not remove the public-demo guard and expose an unrestricted API key-backed route.
+
+## Data and privacy
+
+Records, notes, stages, saved briefs and workspace settings are kept in browser localStorage. They are not backed up to a server or shared across devices. JSON import replaces the current workspace, so download a backup first.
+
+Live searches send the brief to the selected provider through the server. Source websites open outside SignalDesk. The OpenAI request uses `store: false`. Provider processing still follows the provider's terms. Avoid entering information you do not want to send to a research provider.
+
+No message is sent by the outreach feature. There is no payment collection, contact harvesting or connected CRM in this release.
+
+## Technology and code map
+
+React 19, TypeScript, Next.js, Tailwind CSS, Lucide icons and Zod power the Vercel application. Vinext, Vite and the Cloudflare Worker files support the original Sites runtime.
+
+| Path | Responsibility |
+| --- | --- |
+| `app/workspace.tsx` | Workspace interface and browser persistence |
+| `app/globals.css` | Styling and responsive layout |
+| `app/api/discover/route.ts` | Research requests, runtime access policy and input checks |
+| `app/api/config/route.ts` | Available provider information |
+| `lib/discovery.mjs` | Records, ranking, merge and export helpers |
+| `lib/research.ts` | Crossref and optional OpenAI provider integration |
+| `lib/runtime-policy.mjs` | Public-demo and paid-provider rules |
+| `tests/` | Discovery, research and runtime-policy tests |
+| `vercel.json` | Vercel build settings |
+| `worker/` and `vite.config.ts` | Original Sites / Cloudflare build |
+
+The included database scaffolding is not an active storage backend for the workspace.
 
 ## Validation
 
-```sh
+~~~sh
 npm run typecheck
 npm test
-npm run build
-```
+npm run build:vercel
+~~~
 
-The initial release passed TypeScript checks, 10 automated tests and a production build. The live Crossref endpoint was also checked successfully. AI provider behaviour is covered by mocked tests; it has not been verified using a paid API key. Full visual/browser verification is unfinished.
+The standalone release passed TypeScript checks, 12 automated tests and a Next.js production build. The original Vinext build also passed before the Vercel adaptation. Live Crossref access was checked separately. Paid OpenAI execution and complete browser/device coverage remain unverified.
 
-## Current boundaries
+## Where the project goes next
 
-This is an MVP, not a finished commercial SaaS service.
+The [roadmap](docs/ROADMAP.md) explains the planned work on synced accounts, scheduled research and pricing. To suggest a change, start with the [contributing guide](CONTRIBUTING.md).
 
-- Seed organisations and signals are fictional examples and explicitly labelled **Sample**.
-- Paper results are live bibliographic metadata, not full-text assessments or proof of peer review.
-- Ranking is a prioritisation heuristic, not a probability of success. Relevance/timing estimates require human review.
-- Outreach is an editable template and is never sent automatically.
-- Research, notes and pipeline changes are stored in this browser's localStorage. Export a backup before changing devices or clearing browser data. There is no team sync yet.
-- Watchlists store briefs for manual refresh. Automatic monitoring, subscriptions, payments and CRM integrations are roadmap items.
-- The API uses request identity and a best-effort per-process rate limit. A public multi-tenant launch needs durable quotas and user-scoped storage.
-
-## Stack and structure
-
-React 19, TypeScript, Vinext/Vite, Tailwind CSS, Lucide icons, Zod and a Cloudflare Worker runtime.
-
-| Path | Purpose |
-| --- | --- |
-| `app/workspace.tsx` | Workspace UI and local persistence |
-| `app/globals.css` | Responsive visual system |
-| `app/api/` | Provider configuration and research endpoints |
-| `lib/discovery.mjs` | Ranking, exports, seed data and draft generation |
-| `lib/research.ts` | Crossref/OpenAI adapters and validation |
-| `tests/` | Domain and provider tests |
-| `worker/`, `scripts/` | Worker entry point and framework infrastructure |
-| `.openai/hosting.json` | Sites project configuration |
-
-## Deployment
-
-`npm run build` produces the Worker deployment output in `dist/`. `npm start` serves that build locally through Wrangler; it does not deploy it or emulate sign-in. The hosted app is designed for Sites-managed authentication. A different hosting platform needs an equivalent trusted authentication boundary; do not trust identity headers directly from the public internet.
-
-The GitHub repository contains source, not a deployed website. Build output, dependencies, credentials and local runtime data are excluded.
-
-See [runtime documentation](docs/runtime.md) for the supplied starter's hosting and development details. Third-party notices remain alongside the vendored infrastructure.
-
-## Provider documentation
-
-- [OpenAI web search](https://developers.openai.com/api/docs/guides/tools-web-search)
-- [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
+Maintained by [@prashantnemagoud812-pixel](https://github.com/prashantnemagoud812-pixel). Questions, reproducible bugs and suggestions can be shared through [GitHub Issues](https://github.com/prashantnemagoud812-pixel/SignalDesk/issues).

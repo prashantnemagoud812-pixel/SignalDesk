@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">SignalDesk</title><desc id="desc">Find the signal. Build the next move. An evidence-first discovery workspace.</desc>
+<defs><linearGradient id="bg" x1="0" x2="1" y2="1"><stop stop-color="#0c1718"/><stop offset="1" stop-color="#142b2a"/></linearGradient></defs>
+<rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+<path d="M780 0V360M860 0V360M940 0V360M1020 0V360M1100 0V360M1180 0V360M740 70H1280M740 150H1280M740 230H1280M740 310H1280" stroke="#29413d" opacity=".45"/>
+<rect x="60" y="54" width="48" height="48" rx="14" fill="#a5efca"/>
+<path d="M72 84L80 68L87 85L97 70" fill="none" stroke="#102922" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="89" fill="#edfff6" font-family="Arial,sans-serif" font-size="36" font-weight="700">SignalDesk</text>
+<text x="60" y="176" fill="#f4fff9" font-family="Arial,sans-serif" font-size="43" font-weight="700">Find the signal.</text>
+<text x="60" y="231" fill="#a5efca" font-family="Arial,sans-serif" font-size="43" font-weight="700">Build the next move.</text>
+<text x="60" y="294" fill="#a7bdb4" font-family="Arial,sans-serif" font-size="19">DISCOVER  /  REVIEW EVIDENCE  /  TAKE ACTION</text>
+<path d="M800 250L898 181L995 205L1107 100L1202 130" fill="none" stroke="#a5efca" stroke-width="3"/>
+<g fill="#a5efca" stroke="#142b2a" stroke-width="8"><circle cx="800" cy="250" r="10"/><circle cx="898" cy="181" r="10"/><circle cx="995" cy="205" r="10"/><circle cx="1107" cy="100" r="10"/><circle cx="1202" cy="130" r="10"/></g>
+<rect x="821" y="44" width="174" height="46" rx="12" fill="#1c3831" stroke="#416651"/><text x="842" y="74" fill="#c7f9df" font-family="Arial,sans-serif" font-size="17">EVIDENCE FIRST</text>
+<rect x="980" y="266" width="232" height="46" rx="12" fill="#1c3831" stroke="#416651"/><text x="1000" y="296" fill="#c7f9df" font-family="Arial,sans-serif" font-size="17">5 DISCOVERY ENGINES</text></svg>
