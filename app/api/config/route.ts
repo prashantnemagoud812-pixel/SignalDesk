@@ -1,2 +1,3 @@
-import {env} from 'cloudflare:workers';
-export function GET(){return Response.json({ai:Boolean((env as unknown as Record<string,string>).OPENAI_API_KEY),crossref:true},{headers:{'Cache-Control':'no-store'}})}
+import {isPublicDemo,canUseAi} from '../../../lib/runtime-policy.mjs';
+export const dynamic = 'force-dynamic';
+export function GET(){return Response.json({ai:canUseAi(process.env),crossref:true,publicDemo:isPublicDemo(process.env)},{headers:{'Cache-Control':'no-store'}})}
